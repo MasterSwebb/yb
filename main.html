@@ -881,4 +881,45 @@
                 if (currentUser && currentUser.isAdmin) {
                     btn.style.display = 'inline-block';
                 } else {
-                    btn.
+                    btn.style.display = 'none';
+                }
+            });
+        }
+
+        // Update welcome message
+        function updateWelcomeMessage() {
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            const totalUsers = document.getElementById('totalUsers');
+            const totalAdmins = document.getElementById('totalAdmins');
+            const memberSince = document.getElementById('memberSince');
+            
+            if (currentUser) {
+                welcomeMsg.textContent = `Welcome back, ${currentUser.username}!${currentUser.isAdmin ? ' 👑' : ''}`;
+                
+                totalUsers.textContent = users.length;
+                totalAdmins.textContent = users.filter(u => u.isAdmin).length;
+                
+                const joinDate = new Date(currentUser.createdAt);
+                const monthYear = joinDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+                memberSince.textContent = monthYear;
+            }
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                showPage('loginPage');
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            }
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', () => {
+            // Auto-focus email field on login page
+            document.getElementById('loginEmail')?.focus();
+        });
+    </script>
+</body>
+</html>
