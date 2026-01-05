@@ -12,9 +12,10 @@
         }
         
         body {
-            font-family: Arial, sans-serif;
-            background: #1a1a1a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
             color: #fff;
+            min-height: 100vh;
         }
         
         .container {
@@ -25,6 +26,12 @@
         
         .page {
             display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .page.active {
@@ -32,62 +39,78 @@
         }
         
         .auth-container {
-            max-width: 400px;
-            margin: 100px auto;
-            background: #2a2a2a;
-            padding: 40px;
-            border-radius: 10px;
+            max-width: 420px;
+            margin: 80px auto;
+            background: rgba(42, 42, 42, 0.95);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
         }
         
         .navbar {
-            background: #2a2a2a;
-            padding: 20px;
+            background: rgba(42, 42, 42, 0.95);
+            padding: 20px 30px;
             margin-bottom: 30px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
         
         .nav-links {
             display: flex;
-            gap: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         
         .btn {
             padding: 12px 24px;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
-            font-size: 16px;
-            transition: 0.3s;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
         }
         
         .btn-primary {
-            background: #0066ff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
         
         .btn-primary:hover {
-            background: #0052cc;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
         }
         
         .btn-secondary {
-            background: #444;
+            background: #3a3a4a;
             color: white;
         }
         
         .btn-secondary:hover {
-            background: #555;
+            background: #4a4a5a;
         }
         
         .btn-danger {
-            background: #ff4444;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: white;
         }
         
         .btn-danger:hover {
-            background: #cc0000;
+            box-shadow: 0 4px 16px rgba(245, 87, 108, 0.4);
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 13px;
         }
         
         .form-group {
@@ -98,73 +121,130 @@
             display: block;
             margin-bottom: 8px;
             color: #ccc;
+            font-size: 14px;
+            font-weight: 500;
         }
         
         input, textarea {
             width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            background: #1a1a1a;
+            padding: 14px;
+            border: 2px solid #3a3a4a;
+            border-radius: 8px;
+            background: #252535;
             color: white;
-            font-size: 14px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #2a2a3a;
+        }
+        
+        input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
         
         textarea {
             resize: vertical;
             min-height: 100px;
+            font-family: inherit;
         }
         
         .alert {
-            padding: 15px;
-            border-radius: 5px;
+            padding: 14px 18px;
+            border-radius: 8px;
             margin-bottom: 20px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .alert-error {
-            background: #ff4444;
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.5);
+            color: #ff6b6b;
         }
         
         .alert-success {
-            background: #00cc44;
+            background: rgba(81, 207, 102, 0.2);
+            border: 1px solid rgba(81, 207, 102, 0.5);
+            color: #51cf66;
         }
         
         .user-card {
-            background: #2a2a2a;
-            padding: 20px;
-            border-radius: 10px;
+            background: rgba(42, 42, 42, 0.6);
+            padding: 24px;
+            border-radius: 12px;
             margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s;
+        }
+        
+        .user-card:hover {
+            background: rgba(52, 52, 62, 0.6);
+            transform: translateX(4px);
         }
         
         .user-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 20px;
         }
         
         .badge {
             display: inline-block;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             margin-left: 10px;
         }
         
         .badge-admin {
-            background: #ff6600;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
         }
         
         h1 {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         h2 {
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+        
+        h3 {
+            margin-bottom: 16px;
+            font-size: 20px;
+            color: #e0e0e0;
         }
         
         .text-link {
-            color: #0066ff;
+            color: #667eea;
             cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .text-link:hover {
+            color: #8193f5;
             text-decoration: underline;
         }
         
@@ -177,18 +257,90 @@
         }
         
         .demo-info {
-            background: #333;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 20px;
-            font-size: 14px;
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 24px;
+            font-size: 13px;
+        }
+        
+        .demo-info p {
+            margin: 4px 0;
         }
         
         .content-section {
-            background: #2a2a2a;
-            padding: 30px;
-            border-radius: 10px;
+            background: rgba(42, 42, 42, 0.8);
+            padding: 35px;
+            border-radius: 12px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        
+        .stat-card {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .password-strength {
+            height: 4px;
+            background: #3a3a4a;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+        }
+        
+        .password-strength-weak { background: #ff4444; width: 33%; }
+        .password-strength-medium { background: #ffaa00; width: 66%; }
+        .password-strength-strong { background: #00cc44; width: 100%; }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
@@ -198,19 +350,19 @@
     <div id="loginPage" class="page active">
         <div class="auth-container">
             <h1>Rewire</h1>
-            <p style="color: #888; margin-bottom: 30px;">Login to your account</p>
+            <p style="color: #888; margin-bottom: 30px;">Welcome back! Login to continue</p>
             
             <div id="loginError" class="alert alert-error" style="display: none;"></div>
             
             <form id="loginForm">
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="loginEmail" required>
+                    <input type="email" id="loginEmail" required placeholder="you@example.com">
                 </div>
                 
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="loginPassword" required>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
                 </div>
                 
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
@@ -218,13 +370,13 @@
             
             <p class="text-center mt-20" style="color: #888;">
                 Don't have an account? 
-                <span class="text-link" onclick="showPage('registerPage')">Register</span>
+                <span class="text-link" onclick="showPage('registerPage')">Create one</span>
             </p>
             
             <div class="demo-info">
-                <p style="font-weight: bold; margin-bottom: 5px;">Demo Credentials:</p>
-                <p>Email: admin@rewire.com</p>
-                <p>Password: admin123</p>
+                <p style="font-weight: bold; margin-bottom: 8px;">🔐 Demo Credentials:</p>
+                <p><strong>Email:</strong> admin@rewire.com</p>
+                <p><strong>Password:</strong> admin123</p>
             </div>
         </div>
     </div>
@@ -233,32 +385,35 @@
     <div id="registerPage" class="page">
         <div class="auth-container">
             <h1>Rewire</h1>
-            <p style="color: #888; margin-bottom: 30px;">Create your account</p>
+            <p style="color: #888; margin-bottom: 30px;">Join the community</p>
             
             <div id="registerError" class="alert alert-error" style="display: none;"></div>
             
             <form id="registerForm">
                 <div class="form-group">
                     <label>Username</label>
-                    <input type="text" id="registerUsername" required>
+                    <input type="text" id="registerUsername" required placeholder="Choose a username">
                 </div>
                 
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" id="registerEmail" required>
+                    <input type="email" id="registerEmail" required placeholder="you@example.com">
                 </div>
                 
                 <div class="form-group">
                     <label>Password</label>
-                    <input type="password" id="registerPassword" required>
+                    <input type="password" id="registerPassword" required placeholder="At least 6 characters">
+                    <div class="password-strength">
+                        <div id="passwordStrengthBar" class="password-strength-bar"></div>
+                    </div>
                 </div>
                 
                 <div class="form-group">
                     <label>Confirm Password</label>
-                    <input type="password" id="registerConfirmPassword" required>
+                    <input type="password" id="registerConfirmPassword" required placeholder="Re-enter password">
                 </div>
                 
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
             </form>
             
             <p class="text-center mt-20" style="color: #888;">
@@ -282,20 +437,30 @@
             </div>
             
             <div class="content-section">
-                <h2>Welcome to Rewire</h2>
-                <p id="welcomeMessage" style="font-size: 18px; margin-bottom: 20px;"></p>
+                <h2 id="welcomeMessage"></h2>
                 
-                <div style="margin-top: 30px;">
-                    <h3 style="margin-bottom: 15px;">About Rewire</h3>
-                    <p style="line-height: 1.6; color: #ccc;">
-                        Rewire is your gateway to our Discord community. Manage your account, 
-                        connect with members, and stay up to date with everything happening in our server.
-                    </p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">Total Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalAdmins">0</div>
+                        <div class="stat-label">Administrators</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="memberSince">-</div>
+                        <div class="stat-label">Member Since</div>
+                    </div>
                 </div>
                 
-                <div style="margin-top: 30px;">
-                    <h3 style="margin-bottom: 15px;">Quick Stats</h3>
-                    <p id="userStats" style="color: #ccc;"></p>
+                <div style="margin-top: 40px;">
+                    <h3>About Rewire</h3>
+                    <p style="line-height: 1.7; color: #ccc;">
+                        Rewire is your gateway to our Discord community. Manage your account, 
+                        connect with members, and stay up to date with everything happening in our server. 
+                        Access exclusive features, participate in discussions, and be part of something amazing.
+                    </p>
                 </div>
             </div>
         </div>
@@ -327,28 +492,28 @@
                     </div>
                     
                     <div class="form-group">
-                        <label>Email (cannot be changed)</label>
+                        <label>Email</label>
                         <input type="email" id="accountEmail" disabled>
                     </div>
                     
                     <div class="form-group">
                         <label>Bio</label>
-                        <textarea id="accountBio"></textarea>
+                        <textarea id="accountBio" placeholder="Tell us about yourself..."></textarea>
                     </div>
                     
-                    <h3 style="margin: 30px 0 20px 0;">Change Password</h3>
+                    <h3 style="margin: 40px 0 20px 0;">Change Password</h3>
                     
                     <div class="form-group">
                         <label>Current Password</label>
-                        <input type="password" id="accountCurrentPassword">
+                        <input type="password" id="accountCurrentPassword" placeholder="Leave blank to keep current">
                     </div>
                     
                     <div class="form-group">
                         <label>New Password</label>
-                        <input type="password" id="accountNewPassword">
+                        <input type="password" id="accountNewPassword" placeholder="Enter new password">
                     </div>
                     
-                    <button type="submit" class="btn btn-primary">Update Account</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
                 </form>
             </div>
         </div>
@@ -373,16 +538,16 @@
                 <div id="adminSuccess" class="alert alert-success" style="display: none;"></div>
                 <div id="adminError" class="alert alert-error" style="display: none;"></div>
                 
-                <h3 style="margin-bottom: 20px;">Make User Admin</h3>
+                <h3 style="margin-bottom: 20px;">Grant Admin Access</h3>
                 <form id="adminForm" style="margin-bottom: 40px;">
                     <div class="form-group">
                         <label>User Email</label>
-                        <input type="email" id="adminEmail" required>
+                        <input type="email" id="adminEmail" required placeholder="user@example.com">
                     </div>
-                    <button type="submit" class="btn btn-primary">Grant Admin Access</button>
+                    <button type="submit" class="btn btn-primary">Grant Admin</button>
                 </form>
                 
-                <h3 style="margin-bottom: 20px;">All Users</h3>
+                <h3 style="margin-bottom: 20px;">User Management</h3>
                 <div id="usersList"></div>
             </div>
         </div>
@@ -398,10 +563,36 @@
                 password: 'admin123',
                 username: 'Admin',
                 isAdmin: true,
-                createdAt: new Date().toISOString(),
+                createdAt: new Date('2024-01-01').toISOString(),
                 bio: 'System Administrator'
             }
         ];
+
+        // Password strength checker
+        document.getElementById('registerPassword')?.addEventListener('input', (e) => {
+            const password = e.target.value;
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            
+            if (password.length === 0) {
+                strengthBar.className = 'password-strength-bar';
+                return;
+            }
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password) && /[a-z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            if (strength <= 2) {
+                strengthBar.className = 'password-strength-bar password-strength-weak';
+            } else if (strength <= 3) {
+                strengthBar.className = 'password-strength-bar password-strength-medium';
+            } else {
+                strengthBar.className = 'password-strength-bar password-strength-strong';
+            }
+        });
 
         // Show page
         function showPage(pageId) {
@@ -414,6 +605,10 @@
                 loadAccountForm();
             }
             if (pageId === 'adminPage') {
+                if (!currentUser?.isAdmin) {
+                    showPage('mainPage');
+                    return;
+                }
                 loadUsersList();
             }
             if (pageId === 'mainPage') {
@@ -438,13 +633,13 @@
             el.style.display = 'block';
             setTimeout(() => {
                 el.style.display = 'none';
-            }, 3000);
+            }, 4000);
         }
 
         // Login
         document.getElementById('loginForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
+            const email = document.getElementById('loginEmail').value.trim();
             const password = document.getElementById('loginPassword').value;
             
             const user = users.find(u => u.email === email && u.password === password);
@@ -454,6 +649,10 @@
                 showPage('mainPage');
                 updateNavigation();
                 updateWelcomeMessage();
+                
+                // Clear login form
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
             } else {
                 showError('loginError', 'Invalid email or password');
             }
@@ -462,10 +661,20 @@
         // Register
         document.getElementById('registerForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const username = document.getElementById('registerUsername').value;
-            const email = document.getElementById('registerEmail').value;
+            const username = document.getElementById('registerUsername').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
             const password = document.getElementById('registerPassword').value;
             const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (!username) {
+                showError('registerError', 'Username is required');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showError('registerError', 'Username must be at least 3 characters');
+                return;
+            }
             
             if (password !== confirmPassword) {
                 showError('registerError', 'Passwords do not match');
@@ -478,7 +687,12 @@
             }
             
             if (users.find(u => u.email === email)) {
-                showError('registerError', 'Email already exists');
+                showError('registerError', 'Email already registered');
+                return;
+            }
+            
+            if (users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+                showError('registerError', 'Username already taken');
                 return;
             }
             
@@ -494,6 +708,11 @@
             
             users.push(newUser);
             currentUser = newUser;
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+            document.getElementById('passwordStrengthBar').className = 'password-strength-bar';
+            
             showPage('mainPage');
             updateNavigation();
             updateWelcomeMessage();
@@ -502,21 +721,56 @@
         // Update account
         document.getElementById('accountForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const username = document.getElementById('accountUsername').value;
-            const bio = document.getElementById('accountBio').value;
+            const username = document.getElementById('accountUsername').value.trim();
+            const bio = document.getElementById('accountBio').value.trim();
             const currentPassword = document.getElementById('accountCurrentPassword').value;
             const newPassword = document.getElementById('accountNewPassword').value;
             
-            if (newPassword && currentPassword !== currentUser.password) {
-                showError('accountError', 'Current password is incorrect');
+            if (!username) {
+                showError('accountError', 'Username cannot be empty');
                 return;
+            }
+            
+            if (username.length < 3) {
+                showError('accountError', 'Username must be at least 3 characters');
+                return;
+            }
+            
+            // Check if username is taken by another user
+            const existingUser = users.find(u => 
+                u.username.toLowerCase() === username.toLowerCase() && u.id !== currentUser.id
+            );
+            
+            if (existingUser) {
+                showError('accountError', 'Username already taken by another user');
+                return;
+            }
+            
+            if (newPassword) {
+                if (!currentPassword) {
+                    showError('accountError', 'Current password is required to change password');
+                    return;
+                }
+                
+                if (currentPassword !== currentUser.password) {
+                    showError('accountError', 'Current password is incorrect');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    showError('accountError', 'New password must be at least 6 characters');
+                    return;
+                }
+                
+                currentUser.password = newPassword;
             }
             
             currentUser.username = username;
             currentUser.bio = bio;
-            if (newPassword) {
-                currentUser.password = newPassword;
-            }
+            
+            // Clear password fields
+            document.getElementById('accountCurrentPassword').value = '';
+            document.getElementById('accountNewPassword').value = '';
             
             showSuccess('accountSuccess', 'Account updated successfully!');
             updateWelcomeMessage();
@@ -534,7 +788,12 @@
         // Admin form
         document.getElementById('adminForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = document.getElementById('adminEmail').value;
+            const email = document.getElementById('adminEmail').value.trim();
+            
+            if (!email) {
+                showError('adminError', 'Email is required');
+                return;
+            }
             
             const userToPromote = users.find(u => u.email === email);
             
@@ -559,22 +818,35 @@
             const container = document.getElementById('usersList');
             container.innerHTML = '';
             
+            if (users.length === 0) {
+                container.innerHTML = '<p style="color: #888;">No users found.</p>';
+                return;
+            }
+            
             users.forEach(user => {
                 const card = document.createElement('div');
                 card.className = 'user-card';
                 
+                const joinDate = new Date(user.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+                
                 card.innerHTML = `
                     <div class="user-info">
                         <div>
-                            <strong>${user.username}</strong>
-                            ${user.isAdmin ? '<span class="badge badge-admin">ADMIN</span>' : ''}
-                            <p style="color: #888; margin-top: 5px;">${user.email}</p>
-                            ${user.bio ? `<p style="color: #ccc; margin-top: 5px;">${user.bio}</p>` : ''}
+                            <strong style="font-size: 16px;">${user.username}</strong>
+                            ${user.isAdmin ? '<span class="badge badge-admin">Admin</span>' : ''}
+                            <p style="color: #888; margin-top: 6px; font-size: 14px;">${user.email}</p>
+                            ${user.bio ? `<p style="color: #bbb; margin-top: 8px; font-size: 14px;">${user.bio}</p>` : ''}
+                            <p style="color: #666; margin-top: 6px; font-size: 12px;">Joined ${joinDate}</p>
                         </div>
                         <div>
                             ${user.isAdmin && user.id !== currentUser.id ? 
-                                `<button class="btn btn-danger" onclick="removeAdmin(${user.id})">Remove Admin</button>` 
-                                : ''}
+                                `<button class="btn btn-danger btn-small" onclick="removeAdmin(${user.id})">Remove Admin</button>` 
+                                : user.id === currentUser.id ? 
+                                '<span style="color: #667eea; font-size: 13px; font-weight: 500;">You</span>' : ''}
                         </div>
                     </div>
                 `;
@@ -593,7 +865,7 @@
             const user = users.find(u => u.id === userId);
             if (user) {
                 user.isAdmin = false;
-                showSuccess('adminSuccess', 'Admin privileges removed');
+                showSuccess('adminSuccess', `Admin privileges removed from ${user.username}`);
                 loadUsersList();
             }
         }
@@ -609,33 +881,4 @@
                 if (currentUser && currentUser.isAdmin) {
                     btn.style.display = 'inline-block';
                 } else {
-                    btn.style.display = 'none';
-                }
-            });
-        }
-
-        // Update welcome message
-        function updateWelcomeMessage() {
-            const welcomeMsg = document.getElementById('welcomeMessage');
-            const userStats = document.getElementById('userStats');
-            
-            if (currentUser) {
-                welcomeMsg.textContent = `Hello, ${currentUser.username}!${currentUser.isAdmin ? ' (Admin)' : ''}`;
-                userStats.innerHTML = `
-                    Total Users: ${users.length}<br>
-                    Total Admins: ${users.filter(u => u.isAdmin).length}<br>
-                    Member Since: ${new Date(currentUser.createdAt).toLocaleDateString()}
-                `;
-            }
-        }
-
-        // Logout
-        function logout() {
-            currentUser = null;
-            showPage('loginPage');
-            document.getElementById('loginEmail').value = '';
-            document.getElementById('loginPassword').value = '';
-        }
-    </script>
-</body>
-</html>
+                    btn.
